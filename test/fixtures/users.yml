@@ -1,0 +1,5 @@
+one:
+  email_address: user@example.com
+
+two:
+  email_address: other@example.com

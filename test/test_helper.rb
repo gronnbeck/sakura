@@ -11,5 +11,9 @@ module ActiveSupport
     fixtures :all
 
     # Add more helper methods to be used by all tests here...
+    def sign_in(user)
+      token = user.generate_token_for(:magic_link)
+      get session_url(token:)
+    end
   end
 end

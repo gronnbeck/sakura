@@ -1,0 +1,17 @@
+one_admin_book_club:
+  wine_club: book_club
+  user: one
+  role: admin
+  status: accepted
+
+two_regular_book_club:
+  wine_club: book_club
+  user: two
+  role: regular
+  status: accepted
+
+one_admin_tasters:
+  wine_club: tasters
+  user: one
+  role: admin
+  status: accepted

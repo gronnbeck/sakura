@@ -1,5 +1,7 @@
 class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
+  has_many :memberships, dependent: :destroy
+  has_many :wine_clubs, through: :memberships
 
   validates :email_address, presence: true, uniqueness: true
 

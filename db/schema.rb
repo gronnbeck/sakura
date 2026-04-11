@@ -10,7 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_11_095431) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_11_120824) do
+  create_table "memberships", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "role", default: "regular", null: false
+    t.string "status", default: "invited", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.integer "wine_club_id", null: false
+    t.index ["user_id"], name: "index_memberships_on_user_id"
+    t.index ["wine_club_id", "user_id"], name: "index_memberships_on_wine_club_id_and_user_id", unique: true
+    t.index ["wine_club_id"], name: "index_memberships_on_wine_club_id"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "ip_address"
@@ -27,5 +39,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_11_095431) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "wine_clubs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "memberships", "users"
+  add_foreign_key "memberships", "wine_clubs"
   add_foreign_key "sessions", "users"
 end

@@ -1,24 +1,17 @@
-# README
+# Sakura
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Wine club management app.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- **Meetings** — schedule and track wine club gatherings
+- **Blind tastings** — run blind tasting sessions during meetings
+- **Wine ratings** — members rate and review wines
+- **Club cellar** — shared inventory of the club's wine collection
 
-* System dependencies
+## Setup
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+```
+bin/setup
+bin/dev
+```

@@ -10,4 +10,12 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resource :session, only: %i[new create destroy show]
+
+  resources :wine_clubs do
+    resources :memberships, only: [:create, :destroy]
+  end
+
+  get "invitations/:token", to: "invitations#show", as: :invitation
+
+  root "wine_clubs#index"
 end

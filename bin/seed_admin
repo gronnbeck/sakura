@@ -6,4 +6,5 @@ email = ENV.fetch("ADMIN_USER") do
 end
 
 user = User.find_or_create_by!(email_address: email)
-puts "User: #{user.email_address}"
+user.update!(admin: true)
+puts "Admin: #{user.email_address}"

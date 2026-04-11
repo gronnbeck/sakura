@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class WineClubsController < ApplicationController
+  before_action :require_system_admin, only: %i[new create]
   before_action :set_wine_club, only: %i[show edit update destroy]
   before_action :require_membership, only: %i[show]
   before_action :require_admin, only: %i[edit update destroy]
@@ -49,6 +50,10 @@ class WineClubsController < ApplicationController
   end
 
   private
+
+  def require_system_admin
+    redirect_to wine_clubs_path, alert: "Access denied." unless Current.user.admin?
+  end
 
   def set_wine_club
     @wine_club = WineClub.find(params[:id])

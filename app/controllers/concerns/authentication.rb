@@ -35,7 +35,7 @@ module Authentication
       user_agent: request.user_agent
     )
     Current.session = session_record
-    cookies.signed.permanent[:session_id] = { value: session_record.id, httponly: true, same_site: :lax }
+    cookies.signed[:session_id] = { value: session_record.id, httponly: true, same_site: :lax, expires: 2.months.from_now }
     session_record
   end
 

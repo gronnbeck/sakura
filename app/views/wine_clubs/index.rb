@@ -8,7 +8,9 @@ class Views::WineClubs::Index < Views::Base
   def view_template
     div(class: "page-header") do
       h1 { "My Wine Clubs" }
-      a(href: new_wine_club_path, class: "btn btn-primary") { "New Wine Club" }
+      if Current.user.admin?
+        a(href: new_wine_club_path, class: "btn btn-primary") { "New Wine Club" }
+      end
     end
 
     if @wine_clubs.any?
@@ -26,7 +28,9 @@ class Views::WineClubs::Index < Views::Base
     else
       div(class: "empty-state") do
         p { "You're not in any wine clubs yet." }
-        a(href: new_wine_club_path, class: "btn btn-primary") { "Create your first wine club" }
+        if Current.user.admin?
+          a(href: new_wine_club_path, class: "btn btn-primary") { "Create your first wine club" }
+        end
       end
     end
   end

@@ -43,6 +43,22 @@ class WineClubsControllerTest < ActionDispatch::IntegrationTest
     assert wine_club.admin?(users(:one))
   end
 
+  test "new denied for non-system-admin" do
+    reset!
+    sign_in users(:two)
+    get new_wine_club_url
+    assert_redirected_to wine_clubs_path
+  end
+
+  test "create denied for non-system-admin" do
+    reset!
+    sign_in users(:two)
+    assert_no_difference "WineClub.count" do
+      post wine_clubs_url, params: { wine_club: { name: "Nope" } }
+    end
+    assert_redirected_to wine_clubs_path
+  end
+
   test "create rejects blank name" do
     assert_no_difference "WineClub.count" do
       post wine_clubs_url, params: { wine_club: { name: "" } }

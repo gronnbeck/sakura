@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class WineClubsController < ApplicationController
+  allow_unauthenticated_access only: %i[invite]
   before_action :require_system_admin, only: %i[new create]
   before_action :set_wine_club, only: %i[show edit update destroy]
   before_action :require_membership, only: %i[show]
@@ -42,6 +43,11 @@ class WineClubsController < ApplicationController
     else
       render Views::WineClubs::Edit.new(wine_club: @wine_club), status: :unprocessable_entity
     end
+  end
+
+  def invite
+    wine_club = WineClub.find_by!(invite_code: params[:invite_code])
+    render Views::WineClubs::Invite.new(wine_club:)
   end
 
   def destroy

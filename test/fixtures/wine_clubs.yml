@@ -1,5 +1,7 @@
 book_club:
   name: "Book & Wine Club"
+  invite_code: "abc123bookclub"
 
 tasters:
   name: "Weekend Tasters"
+  invite_code: "xyz789tasters"

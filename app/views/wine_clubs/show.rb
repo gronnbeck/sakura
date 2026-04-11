@@ -42,7 +42,12 @@ class Views::WineClubs::Show < Views::Base
     end
 
     if @is_admin
-      h2 { "Invite a member" }
+      h2 { "Invite link" }
+      div(class: "invite-link-box") do
+        code(class: "invite-link-url") { wine_club_invite_url(@wine_club.invite_code) }
+      end
+
+      h2 { "Invite by email" }
       form_with(url: wine_club_memberships_path(@wine_club), class: "form form-inline") do |f|
         div(class: "form-group") do
           f.label :email_address, "Email"

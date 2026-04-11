@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_11_120825) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_11_120827) do
   create_table "memberships", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "role", default: "regular", null: false
@@ -36,14 +36,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_11_120825) do
     t.boolean "admin", default: false, null: false
     t.datetime "created_at", null: false
     t.string "email_address"
+    t.string "name"
     t.datetime "updated_at", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   create_table "wine_clubs", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "invite_code"
     t.string "name", null: false
     t.datetime "updated_at", null: false
+    t.index ["invite_code"], name: "index_wine_clubs_on_invite_code", unique: true
   end
 
   add_foreign_key "memberships", "users"

@@ -17,5 +17,8 @@ Rails.application.routes.draw do
 
   get "invitations/:token", to: "invitations#show", as: :invitation
 
+  get "clubs/invite/:invite_code", to: "wine_clubs#invite", as: :wine_club_invite
+  resource :join, only: %i[new create], path: "clubs/invite/:invite_code/join"
+
   root "wine_clubs#index"
 end

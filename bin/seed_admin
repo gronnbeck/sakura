@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+require_relative "../config/environment"
+
+email = ENV.fetch("ADMIN_USER") do
+  abort "Usage: ADMIN_USER=you@example.com bin/seed_admin"
+end
+
+user = User.find_or_create_by!(email_address: email)
+puts "User: #{user.email_address}"

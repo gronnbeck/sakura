@@ -63,6 +63,6 @@ class WineClubsController < ApplicationController
   end
 
   def wine_club_params
-    params.expect(wine_club: [:name])
+    params.expect(wine_club: [ :name ])
   end
 end

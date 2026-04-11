@@ -8,6 +8,7 @@ class Views::Layouts::ApplicationLayout < Views::Base
   include Phlex::Rails::Helpers::StyleSheetLinkTag
   include Phlex::Rails::Helpers::JavaScriptImportmapTags
   include Phlex::Rails::Helpers::ButtonTo
+  include Phlex::Rails::Helpers::Flash
 
   def view_template(&block)
     doctype
@@ -41,6 +42,18 @@ class Views::Layouts::ApplicationLayout < Views::Base
                 a(href: new_session_path, class: "btn btn-small") { "Sign in" }
               end
             end
+          end
+        end
+
+        if flash[:notice].present?
+          div(class: "container") do
+            div(class: "flash flash-notice") { flash[:notice] }
+          end
+        end
+
+        if flash[:alert].present?
+          div(class: "container") do
+            div(class: "flash flash-alert") { flash[:alert] }
           end
         end
 

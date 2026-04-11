@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy show]
 
   resources :wine_clubs do
-    resources :memberships, only: [:create, :destroy]
+    resources :memberships, only: [ :create, :destroy ]
   end
 
   get "invitations/:token", to: "invitations#show", as: :invitation

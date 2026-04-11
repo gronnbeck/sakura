@@ -34,7 +34,7 @@ class WineClubsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "create makes wine club and admin membership" do
-    assert_difference ["WineClub.count", "Membership.count"] do
+    assert_difference [ "WineClub.count", "Membership.count" ] do
       post wine_clubs_url, params: { wine_club: { name: "New Club" } }
     end
 

@@ -15,7 +15,7 @@ class InvitationMailerTest < ActionMailer::TestCase
       email.deliver_now
     end
 
-    assert_equal ["invitee@example.com"], email.to
+    assert_equal [ "invitee@example.com" ], email.to
     assert_includes email.subject, "Book & Wine Club"
     assert_includes email.body.encoded, "Accept invitation"
   end

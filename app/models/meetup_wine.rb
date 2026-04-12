@@ -1,0 +1,7 @@
+class MeetupWine < ApplicationRecord
+  belongs_to :meetup
+  belongs_to :user
+  belongs_to :wine
+
+  validates :wine_id, uniqueness: { scope: [ :meetup_id, :user_id ] }
+end

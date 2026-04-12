@@ -847,6 +847,36 @@ h2 {
   border-bottom: none;
 }
 
+/* My Wines (meetup) */
+.my-wines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.my-wine-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(155, 109, 255, 0.06);
+}
+
+.my-wine-row:last-child {
+  border-bottom: none;
+}
+
+.my-wine-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.attendee-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 /* Cellar */
 .cellar-list {
   display: flex;

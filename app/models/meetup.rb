@@ -8,6 +8,8 @@ class Meetup < ApplicationRecord
   has_many :attendances, dependent: :destroy
   has_many :attendees, through: :attendances, source: :user
 
+  has_many :meetup_wines, dependent: :destroy
+
   validates :title, presence: true
   validates :starts_at, presence: true
 

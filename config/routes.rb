@@ -16,6 +16,7 @@ Rails.application.routes.draw do
     resources :cellar_entries, only: [ :index, :new, :create, :destroy ], path: "cellar"
     resources :meetups, only: [ :index, :new, :create, :show, :edit, :update ] do
       resource :attendance, only: [ :create, :destroy ]
+      resources :meetup_wines, only: [ :create, :destroy ], path: "wines"
     end
   end
 

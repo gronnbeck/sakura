@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_12_103213) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_12_103814) do
   create_table "attendances", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "meetup_id", null: false
@@ -42,6 +42,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_12_103213) do
     t.index ["meetup_id", "user_id"], name: "index_meetup_hosts_on_meetup_id_and_user_id", unique: true
     t.index ["meetup_id"], name: "index_meetup_hosts_on_meetup_id"
     t.index ["user_id"], name: "index_meetup_hosts_on_user_id"
+  end
+
+  create_table "meetup_wines", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "meetup_id", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.integer "wine_id", null: false
+    t.index ["meetup_id", "user_id", "wine_id"], name: "index_meetup_wines_on_meetup_id_and_user_id_and_wine_id", unique: true
+    t.index ["meetup_id"], name: "index_meetup_wines_on_meetup_id"
+    t.index ["user_id"], name: "index_meetup_wines_on_user_id"
+    t.index ["wine_id"], name: "index_meetup_wines_on_wine_id"
   end
 
   create_table "meetups", force: :cascade do |t|
@@ -111,6 +123,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_12_103213) do
   add_foreign_key "cellar_entries", "wines"
   add_foreign_key "meetup_hosts", "meetups"
   add_foreign_key "meetup_hosts", "users"
+  add_foreign_key "meetup_wines", "meetups"
+  add_foreign_key "meetup_wines", "users"
+  add_foreign_key "meetup_wines", "wines"
   add_foreign_key "meetups", "users", column: "creator_id"
   add_foreign_key "meetups", "wine_clubs"
   add_foreign_key "memberships", "users"

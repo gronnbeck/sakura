@@ -16,7 +16,12 @@ class MeetupsController < ApplicationController
     attendance = meetup.attendances.find_by(user: Current.user)
     going = meetup.attendances.going.includes(:user)
     can_edit = MeetupPolicy.new(Current.user, meetup).update?
-    render Views::Meetups::Show.new(wine_club: @wine_club, meetup:, attendance:, going:, can_edit:)
+    my_wines = meetup.meetup_wines.where(user: Current.user).includes(:wine)
+    wine_counts = meetup.meetup_wines.group(:user_id).count
+    render Views::Meetups::Show.new(
+      wine_club: @wine_club, meetup:, attendance:, going:,
+      can_edit:, my_wines:, wine_counts:
+    )
   end
 
   def new

@@ -11,10 +11,11 @@ class Views::Meetups::Taste < Views::Base
   ].freeze
   SUFFIXES = [ "", " Reserve", " Grand Cru", " Premier Cru", " Superieur", " Vieilles Vignes" ].freeze
 
-  def initialize(wine_club:, meetup:, wines:)
+  def initialize(wine_club:, meetup:, wines:, my_notes:)
     @wine_club = wine_club
     @meetup = meetup
     @wines = wines
+    @my_notes = my_notes
   end
 
   def view_template
@@ -23,17 +24,28 @@ class Views::Meetups::Taste < Views::Base
       a(href: wine_club_meetup_path(@wine_club, @meetup), class: "link-subtle") { "Exit tasting" }
     end
 
-    p(class: "wines-hint") { "#{@wines.size} wines to taste. Your wines show the real name below." }
+    p(class: "wines-hint") { "#{@wines.size} wines to taste. Tap a wine to add your tasting note." }
 
     div(class: "taste-list") do
       @wines.each_with_index do |mw, i|
         mine = mw.user == Current.user
-        div(class: "taste-card#{' taste-card-mine' if mine}") do
+        note = @my_notes[mw.id]
+
+        a(href: wine_club_meetup_tasting_note_path(@wine_club, @meetup, mw),
+          class: "taste-card#{' taste-card-mine' if mine}#{' taste-card-noted' if note}") do
           div(class: "taste-number") { "##{i + 1}" }
           div(class: "taste-info") do
             p(class: "taste-anon-name") { fake_wine_name(mw.id) }
             if mine
               p(class: "taste-real-name") { mw.wine.name }
+            end
+            if note
+              div(class: "taste-note-preview") do
+                span(class: "taste-score") { "#{note.score}/6" }
+                if note.body.present?
+                  span(class: "taste-note-snippet") { note.body.truncate(60) }
+                end
+              end
             end
           end
         end

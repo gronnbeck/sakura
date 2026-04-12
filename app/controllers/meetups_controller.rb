@@ -47,7 +47,8 @@ class MeetupsController < ApplicationController
     meetup = @wine_club.meetups.find(params[:id])
     authorize meetup, :show?
     wines = meetup.meetup_wines.includes(:wine, :user).order(:id)
-    render Views::Meetups::Taste.new(wine_club: @wine_club, meetup:, wines:)
+    my_notes = TastingNote.where(meetup_wine: wines, user: Current.user).index_by(&:meetup_wine_id)
+    render Views::Meetups::Taste.new(wine_club: @wine_club, meetup:, wines:, my_notes:)
   end
 
   def create

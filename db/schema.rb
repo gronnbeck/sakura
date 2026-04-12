@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_12_103814) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_12_105743) do
   create_table "attendances", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "meetup_id", null: false
@@ -90,6 +90,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_12_103814) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tasting_notes", force: :cascade do |t|
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.integer "meetup_wine_id", null: false
+    t.integer "score", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["meetup_wine_id", "user_id"], name: "index_tasting_notes_on_meetup_wine_id_and_user_id", unique: true
+    t.index ["meetup_wine_id"], name: "index_tasting_notes_on_meetup_wine_id"
+    t.index ["user_id"], name: "index_tasting_notes_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
     t.datetime "created_at", null: false
@@ -131,4 +143,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_12_103814) do
   add_foreign_key "memberships", "users"
   add_foreign_key "memberships", "wine_clubs"
   add_foreign_key "sessions", "users"
+  add_foreign_key "tasting_notes", "meetup_wines"
+  add_foreign_key "tasting_notes", "users"
 end

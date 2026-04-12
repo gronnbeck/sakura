@@ -1042,8 +1042,18 @@ h2 {
   padding: 1rem 1.25rem;
 }
 
+.taste-card:hover {
+  background: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  color: inherit;
+}
+
 .taste-card-mine {
   background: rgba(255, 255, 255, 0.55);
+}
+
+.taste-card-noted {
+  border: 1px solid rgba(155, 109, 255, 0.15);
 }
 
 .taste-number {
@@ -1071,6 +1081,83 @@ h2 {
   color: #6b5b8a;
   margin: 0.25rem 0 0;
   font-style: italic;
+}
+
+.taste-note-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+
+.taste-score {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+.taste-note-snippet {
+  font-size: 0.75rem;
+  color: #6b5b8a;
+}
+
+/* Tasting note page */
+.taste-wine-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.taste-number-lg {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #9b6dff;
+  line-height: 1;
+}
+
+/* Score picker */
+.score-picker {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.score-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.score-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.score-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: rgba(243, 237, 252, 0.5);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6b5b8a;
+  transition: all 0.15s ease;
+}
+
+.score-option:hover .score-label {
+  background: rgba(155, 109, 255, 0.15);
+  color: #7c3aed;
+}
+
+.score-radio:checked + .score-label {
+  background: linear-gradient(135deg, #9b6dff, #b47aff);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(155, 109, 255, 0.3);
 }
 
 /* Auth pages */

@@ -710,8 +710,18 @@ h2 {
     z-index: 50;
   }
 
-  .wine-club-layout {
+  /* Shift entire page when sidebar is present */
+  body:has(.wine-club-nav-desktop) .navbar-inner {
+    max-width: none;
+    padding-left: 11.5rem;
+  }
+
+  body:has(.wine-club-nav-desktop) .container {
+    max-width: 48rem;
     margin-left: 10rem;
+    margin-right: 0;
+    padding-left: 1.5rem;
+    padding-right: 2rem;
   }
 }
 

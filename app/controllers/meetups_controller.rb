@@ -44,6 +44,7 @@ class MeetupsController < ApplicationController
     meetup.creator = Current.user
 
     if meetup.save
+      meetup.meetup_hosts.create!(user: Current.user)
       redirect_to wine_club_meetups_path(@wine_club), notice: "Meetup created."
     else
       render Views::Meetups::New.new(wine_club: @wine_club, meetup:), status: :unprocessable_entity

@@ -1,0 +1,7 @@
+one_hosts_tasting:
+  meetup: upcoming_tasting
+  user: one
+
+one_hosts_dinner:
+  meetup: past_dinner
+  user: one

@@ -37,6 +37,16 @@ class Views::Meetups::Show < Views::Base
         if @meetup.description.present?
           p(class: "meetup-description") { @meetup.description }
         end
+
+        div(class: "host-list") do
+          span(class: "host-label") { @meetup.hosts.size == 1 ? "Hosted by" : "Hosts" }
+          @meetup.hosts.each do |host|
+            div(class: "host-chip") do
+              avatar(host)
+              span { host.name || host.email_address }
+            end
+          end
+        end
       end
 
       # RSVP section

@@ -10,7 +10,7 @@ class MeetupPolicy < ApplicationPolicy
   end
 
   def update?
-    record.creator == user || record.wine_club.admin?(user)
+    record.hosts.include?(user) || record.wine_club.admin?(user)
   end
 
   private

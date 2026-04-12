@@ -845,6 +845,40 @@ h2 {
   border-bottom: none;
 }
 
+/* Host List */
+.host-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.host-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6b5b8a;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.host-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.host-chip .avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.625rem;
+}
+
 /* Auth pages */
 .auth-subtitle {
   color: #6b5b8a;

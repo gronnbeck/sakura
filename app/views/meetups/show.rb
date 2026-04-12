@@ -14,14 +14,13 @@ class Views::Meetups::Show < Views::Base
   ].freeze
   SUFFIXES = [ "", " Reserve", " Grand Cru", " Premier Cru", " Superieur", " Vieilles Vignes" ].freeze
 
-  def initialize(wine_club:, meetup:, attendance:, going:, can_edit:, my_wines:, others_wines:)
+  def initialize(wine_club:, meetup:, attendance:, going:, can_edit:, all_wines:)
     @wine_club = wine_club
     @meetup = meetup
     @attendance = attendance
     @going = going
     @can_edit = can_edit
-    @my_wines = my_wines
-    @others_wines = others_wines
+    @all_wines = all_wines
   end
 
   def view_template
@@ -41,8 +40,7 @@ class Views::Meetups::Show < Views::Base
 
       render_detail
       render_rsvp
-      render_my_wines unless @meetup.past?
-      render_others_wines
+      render_wines
       render_attendees
     end
   end
@@ -99,61 +97,66 @@ class Views::Meetups::Show < Views::Base
     end
   end
 
-  def render_my_wines
-    h2 { "Your wines" }
-    p(class: "wines-hint") { "Only you can see your wine names. Others just see that you're bringing wine." }
+  def render_wines
+    grouped = @all_wines.group_by(&:user)
+    total = @all_wines.size
 
-    if @my_wines.any?
-      div(class: "my-wines-list") do
-        @my_wines.each do |mw|
-          div(class: "my-wine-row") do
-            div do
-              span(class: "my-wine-name") { mw.wine.name }
-              if mw.wine.vintage.present?
-                span(class: "meetup-meta") { " #{mw.wine.vintage}" }
+    h2 { "Wines (#{total})" }
+    p(class: "wines-hint") { "You can see your own wines. Other members' wines are hidden until the tasting." }
+
+    if grouped.any?
+      grouped.each do |user, wines|
+        mine = user == Current.user
+        div(class: "wine-group") do
+          div(class: "wine-group-header") do
+            avatar(user)
+            span(class: "member-email") { user.name || user.email_address }
+            if mine
+              span(class: "badge badge-admin") { "you" }
+            end
+            span(class: "badge badge-regular") { "#{wines.size} wine#{'s' if wines.size != 1}" }
+          end
+
+          div(class: "wine-group-list") do
+            wines.each do |mw|
+              if mine
+                div(class: "wine-group-row") do
+                  div do
+                    span(class: "my-wine-name") { mw.wine.name }
+                    if mw.wine.vintage.present?
+                      span(class: "meetup-meta") { " #{mw.wine.vintage}" }
+                    end
+                  end
+                  unless @meetup.past?
+                    button_to "Remove",
+                      wine_club_meetup_meetup_wine_path(@wine_club, @meetup, mw),
+                      method: :delete, class: "btn btn-small btn-danger"
+                  end
+                end
+              else
+                div(class: "wine-group-row") do
+                  span(class: "fake-wine-chip") { fake_wine_name(mw.id) }
+                end
               end
             end
-            button_to "Remove",
-              wine_club_meetup_meetup_wine_path(@wine_club, @meetup, mw),
-              method: :delete, class: "btn btn-small btn-danger"
           end
         end
       end
     else
-      p(class: "meetup-description") { "You haven't added any wines yet." }
+      p(class: "meetup-description") { "No wines added yet." }
     end
 
-    h2 { "Add a wine" }
-    form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
-      div(class: "form-group") do
-        f.label :wine_name, "Wine name"
-        f.text_field :wine_name, required: true, placeholder: "e.g. Chateau Margaux 2018"
-      end
-
-      div(class: "form-actions") do
-        f.submit "Add wine", class: "btn btn-primary btn-small"
-      end
-    end
-  end
-
-  def render_others_wines
-    return unless @others_wines.any?
-
-    h2 { "Others are bringing" }
-    p(class: "wines-hint") { "Wine names are hidden until the tasting. These are fake names!" }
-
-    grouped = @others_wines.group_by(&:user)
-    grouped.each do |user, wines|
-      div(class: "others-wine-group") do
-        div(class: "others-wine-header") do
-          avatar(user)
-          span(class: "member-email") { user.name || user.email_address }
-          span(class: "badge badge-regular") { "#{wines.size} wine#{'s' if wines.size != 1}" }
+    # Add wine form (only for upcoming meetups)
+    unless @meetup.past?
+      h2 { "Add a wine" }
+      form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
+        div(class: "form-group") do
+          f.label :wine_name, "Wine name"
+          f.text_field :wine_name, required: true, placeholder: "e.g. Chateau Margaux 2018"
         end
-        div(class: "others-wine-list") do
-          wines.each do |mw|
-            span(class: "fake-wine-chip") { fake_wine_name(mw.id) }
-          end
+
+        div(class: "form-actions") do
+          f.submit "Add wine", class: "btn btn-primary btn-small"
         end
       end
     end

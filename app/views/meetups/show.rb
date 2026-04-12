@@ -6,14 +6,22 @@ class Views::Meetups::Show < Views::Base
 
   AVATAR_COLORS = %w[#c4b5fd #fca5a5 #86efac #fcd34d #7dd3fc #f9a8d4].freeze
 
-  def initialize(wine_club:, meetup:, attendance:, going:, can_edit:, my_wines:, wine_counts:)
+  PREFIXES = %w[Chateau Domaine Clos Maison Cave].freeze
+  MIDDLES = %w[
+    Beaumont Fontaine Bellevue Montrose Latour Margaux
+    Rochelle Valmont Durand Lefevre Petit Blanchard
+    Chevalier Montagne Riviere Soleil Aubry Colline
+  ].freeze
+  SUFFIXES = [ "", " Reserve", " Grand Cru", " Premier Cru", " Superieur", " Vieilles Vignes" ].freeze
+
+  def initialize(wine_club:, meetup:, attendance:, going:, can_edit:, my_wines:, others_wines:)
     @wine_club = wine_club
     @meetup = meetup
     @attendance = attendance
     @going = going
     @can_edit = can_edit
     @my_wines = my_wines
-    @wine_counts = wine_counts
+    @others_wines = others_wines
   end
 
   def view_template
@@ -34,6 +42,7 @@ class Views::Meetups::Show < Views::Base
       render_detail
       render_rsvp
       render_my_wines unless @meetup.past?
+      render_others_wines
       render_attendees
     end
   end
@@ -92,6 +101,7 @@ class Views::Meetups::Show < Views::Base
 
   def render_my_wines
     h2 { "Your wines" }
+    p(class: "wines-hint") { "Only you can see your wine names. Others just see that you're bringing wine." }
 
     if @my_wines.any?
       div(class: "my-wines-list") do
@@ -113,7 +123,6 @@ class Views::Meetups::Show < Views::Base
       p(class: "meetup-description") { "You haven't added any wines yet." }
     end
 
-    # Add wine form
     h2 { "Add a wine" }
     form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
       div(class: "form-group") do
@@ -127,26 +136,51 @@ class Views::Meetups::Show < Views::Base
     end
   end
 
+  def render_others_wines
+    return unless @others_wines.any?
+
+    h2 { "Others are bringing" }
+    p(class: "wines-hint") { "Wine names are hidden until the tasting. These are fake names!" }
+
+    grouped = @others_wines.group_by(&:user)
+    grouped.each do |user, wines|
+      div(class: "others-wine-group") do
+        div(class: "others-wine-header") do
+          avatar(user)
+          span(class: "member-email") { user.name || user.email_address }
+          span(class: "badge badge-regular") { "#{wines.size} wine#{'s' if wines.size != 1}" }
+        end
+        div(class: "others-wine-list") do
+          wines.each do |mw|
+            span(class: "fake-wine-chip") { fake_wine_name(mw.id) }
+          end
+        end
+      end
+    end
+  end
+
   def render_attendees
     return unless @going.any?
 
     h2 { "Going (#{@going.size})" }
     div(class: "attendee-list") do
       @going.each do |attendance|
-        wine_count = @wine_counts[attendance.user_id] || 0
         div(class: "attendee-row") do
           div(class: "attendee-info") do
             avatar(attendance.user)
             span(class: "member-email") { attendance.user.email_address }
           end
-          if wine_count > 0
-            span(class: "badge badge-regular") do
-              plain "#{wine_count} wine#{'s' if wine_count != 1}"
-            end
-          end
         end
       end
     end
+  end
+
+  def fake_wine_name(seed)
+    rng = Random.new(seed)
+    prefix = PREFIXES[rng.rand(PREFIXES.size)]
+    middle = MIDDLES[rng.rand(MIDDLES.size)]
+    suffix = SUFFIXES[rng.rand(SUFFIXES.size)]
+    "#{prefix} #{middle}#{suffix}"
   end
 
   def avatar(user)

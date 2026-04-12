@@ -8,6 +8,10 @@ class Meetup < ApplicationRecord
   validates :title, presence: true
   validates :starts_at, presence: true
 
-  scope :upcoming, -> { where(starts_at: Time.current..).order(starts_at: :asc) }
-  scope :past, -> { where(starts_at: ...Time.current).order(starts_at: :desc) }
+  scope :upcoming, -> { where(starts_at: Date.current.beginning_of_day..).order(starts_at: :asc) }
+  scope :past, -> { where(starts_at: ...Date.current.beginning_of_day).order(starts_at: :desc) }
+
+  def past?
+    starts_at < Date.current.beginning_of_day
+  end
 end

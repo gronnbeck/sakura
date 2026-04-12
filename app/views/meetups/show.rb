@@ -35,7 +35,9 @@ class Views::Meetups::Show < Views::Base
 
       # RSVP section
       div(class: "rsvp-section") do
-        if @attendance&.status == "going"
+        if @meetup.past?
+          div(class: "rsvp-status") { "This meetup has passed" }
+        elsif @attendance&.status == "going"
           div(class: "rsvp-status rsvp-going") do
             span { "You're going" }
           end

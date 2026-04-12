@@ -45,19 +45,19 @@ class Views::Layouts::ApplicationLayout < Views::Base
           end
         end
 
-        if flash[:notice].present?
-          div(class: "container") do
-            div(class: "flash flash-notice") { flash[:notice] }
+        div(class: "container") do
+          div(class: "main-card") do
+            if flash[:notice].present?
+              div(class: "flash flash-notice") { flash[:notice] }
+            end
+
+            if flash[:alert].present?
+              div(class: "flash flash-alert") { flash[:alert] }
+            end
+
+            div(&block)
           end
         end
-
-        if flash[:alert].present?
-          div(class: "container") do
-            div(class: "flash flash-alert") { flash[:alert] }
-          end
-        end
-
-        div(class: "container", &block)
       end
     end
   end

@@ -50,6 +50,7 @@ class Components::WineClubLayout < Components::Base
       nav(class: "wine-club-nav wine-club-nav-desktop") do
         nav_link("Members", wine_club_path(@wine_club), :members)
         nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
+        nav_link("Cellar", wine_club_cellar_entries_path(@wine_club), :cellar)
       end
 
       div(class: "wine-club-content", &block)

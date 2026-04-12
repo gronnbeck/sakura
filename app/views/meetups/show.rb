@@ -5,11 +5,12 @@ class Views::Meetups::Show < Views::Base
 
   AVATAR_COLORS = %w[#c4b5fd #fca5a5 #86efac #fcd34d #7dd3fc #f9a8d4].freeze
 
-  def initialize(wine_club:, meetup:, attendance:, going:)
+  def initialize(wine_club:, meetup:, attendance:, going:, can_edit:)
     @wine_club = wine_club
     @meetup = meetup
     @attendance = attendance
     @going = going
+    @can_edit = can_edit
   end
 
   def view_template
@@ -20,7 +21,12 @@ class Views::Meetups::Show < Views::Base
     render Components::WineClubLayout.new(wine_club: @wine_club, active: :meet) do
       a(href: wine_club_meetups_path(@wine_club), class: "link-subtle") { "Back to meetups" }
 
-      h2(style: "margin-top: 1rem") { @meetup.title }
+      div(class: "page-header", style: "margin-top: 1rem") do
+        h2(style: "margin: 0") { @meetup.title }
+        if @can_edit
+          a(href: edit_wine_club_meetup_path(@wine_club, @meetup), class: "link-subtle") { "Edit" }
+        end
+      end
 
       div(class: "meetup-detail") do
         div(class: "meetup-meta") do

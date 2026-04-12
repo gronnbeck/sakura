@@ -45,6 +45,25 @@ class MeetupsControllerTest < ActionDispatch::IntegrationTest
     assert_equal users(:one), meetup.creator
   end
 
+  test "edit renders form for creator" do
+    get edit_wine_club_meetup_url(wine_clubs(:book_club), meetups(:upcoming_tasting))
+    assert_response :success
+  end
+
+  test "edit denied for non-creator regular member" do
+    reset!
+    sign_in users(:two)
+    get edit_wine_club_meetup_url(wine_clubs(:book_club), meetups(:upcoming_tasting))
+    assert_response :forbidden
+  end
+
+  test "update changes meetup" do
+    patch wine_club_meetup_url(wine_clubs(:book_club), meetups(:upcoming_tasting)),
+          params: { meetup: { title: "Updated Title" } }
+    assert_redirected_to wine_club_meetup_path(wine_clubs(:book_club), meetups(:upcoming_tasting))
+    assert_equal "Updated Title", meetups(:upcoming_tasting).reload.title
+  end
+
   test "create rejects blank title" do
     assert_no_difference "Meetup.count" do
       post wine_club_meetups_url(wine_clubs(:book_club)), params: {

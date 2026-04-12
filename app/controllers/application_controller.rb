@@ -1,5 +1,16 @@
 class ApplicationController < ActionController::Base
   include Authentication
+  include Pundit::Authorization
+
+  rescue_from Pundit::NotAuthorizedError, with: :forbidden
+
+  def pundit_user
+    Current.user
+  end
+
+  def forbidden
+    head :forbidden
+  end
 
   layout -> { Views::Layouts::ApplicationLayout }
 

@@ -12,13 +12,31 @@ class MeetupsController < ApplicationController
 
   def show
     meetup = @wine_club.meetups.find(params[:id])
+    authorize meetup
     attendance = meetup.attendances.find_by(user: Current.user)
     going = meetup.attendances.going.includes(:user)
-    render Views::Meetups::Show.new(wine_club: @wine_club, meetup:, attendance:, going:)
+    can_edit = MeetupPolicy.new(Current.user, meetup).update?
+    render Views::Meetups::Show.new(wine_club: @wine_club, meetup:, attendance:, going:, can_edit:)
   end
 
   def new
     render Views::Meetups::New.new(wine_club: @wine_club, meetup: Meetup.new)
+  end
+
+  def edit
+    meetup = @wine_club.meetups.find(params[:id])
+    authorize meetup
+    render Views::Meetups::Edit.new(wine_club: @wine_club, meetup:)
+  end
+
+  def update
+    meetup = @wine_club.meetups.find(params[:id])
+    authorize meetup
+    if meetup.update(meetup_params)
+      redirect_to wine_club_meetup_path(@wine_club, meetup), notice: "Meetup updated."
+    else
+      render Views::Meetups::Edit.new(wine_club: @wine_club, meetup:), status: :unprocessable_entity
+    end
   end
 
   def create

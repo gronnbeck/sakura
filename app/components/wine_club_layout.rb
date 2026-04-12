@@ -10,14 +10,29 @@ class Components::WineClubLayout < Components::Base
 
   def view_template(&block)
     div(class: "wine-club-layout") do
-      # Mobile: hamburger toggle (fixed top-right)
-      details(class: "wine-club-nav-toggle", data: { controller: "menu" }) do
-        summary(class: "hamburger-btn") do
+      # Mobile: hamburger + slide-in panel
+      div(class: "mobile-nav", data: { controller: "menu" }) do
+        button(
+          type: "button",
+          class: "hamburger-btn",
+          data: { action: "menu#toggle" }
+        ) do
           span(class: "hamburger-icon")
         end
-        nav(class: "wine-club-nav wine-club-nav-mobile") do
-          nav_link("Members", wine_club_path(@wine_club), :members)
-          nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
+
+        div(class: "mobile-nav-backdrop", data: { action: "click->menu#close" })
+
+        nav(class: "mobile-nav-panel") do
+          button(
+            type: "button",
+            class: "mobile-nav-close",
+            data: { action: "menu#close" }
+          ) { "\u00d7" }
+
+          div(class: "mobile-nav-links") do
+            nav_link("Members", wine_club_path(@wine_club), :members)
+            nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
+          end
 
           div(class: "mobile-nav-divider")
 

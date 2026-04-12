@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+class MeetupsController < ApplicationController
+  before_action :set_wine_club
+  before_action :require_membership
+
+  def index
+    meetups = params[:filter] == "past" ? @wine_club.meetups.past : @wine_club.meetups.upcoming
+    filter = params[:filter] == "past" ? :past : :upcoming
+    render Views::Meetups::Index.new(wine_club: @wine_club, meetups:, filter:)
+  end
+
+  def new
+    render Views::Meetups::New.new(wine_club: @wine_club, meetup: Meetup.new)
+  end
+
+  def create
+    meetup = @wine_club.meetups.build(meetup_params)
+    meetup.creator = Current.user
+
+    if meetup.save
+      redirect_to wine_club_meetups_path(@wine_club), notice: "Meetup created."
+    else
+      render Views::Meetups::New.new(wine_club: @wine_club, meetup:), status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def set_wine_club
+    @wine_club = WineClub.find(params[:wine_club_id])
+  end
+
+  def require_membership
+    redirect_to wine_clubs_path, alert: "Access denied." unless @wine_club.member?(Current.user)
+  end
+
+  def meetup_params
+    params.expect(meetup: [ :title, :location, :description, :starts_at ])
+  end
+end

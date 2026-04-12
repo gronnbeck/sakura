@@ -30,9 +30,7 @@ class Components::WineClubLayout < Components::Base
           ) { "\u00d7" }
 
           div(class: "mobile-nav-links") do
-            nav_link("Members", wine_club_path(@wine_club), :members)
-            nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
-            nav_link("Cellar", wine_club_cellar_entries_path(@wine_club), :cellar)
+            render_nav_links
           end
 
           div(class: "mobile-nav-divider")
@@ -48,9 +46,7 @@ class Components::WineClubLayout < Components::Base
 
       # Desktop: always-visible pinned sidebar
       nav(class: "wine-club-nav wine-club-nav-desktop") do
-        nav_link("Members", wine_club_path(@wine_club), :members)
-        nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
-        nav_link("Cellar", wine_club_cellar_entries_path(@wine_club), :cellar)
+        render_nav_links
       end
 
       div(class: "wine-club-content", &block)
@@ -59,9 +55,19 @@ class Components::WineClubLayout < Components::Base
 
   private
 
-  def nav_link(label, href, key)
-    css = "wine-club-nav-link"
-    css += " active" if @active == key
-    a(href:, class: css) { label }
+  def nav_items
+    [
+      { label: "Members", href: wine_club_path(@wine_club), key: :members },
+      { label: "Meet", href: wine_club_meetups_path(@wine_club), key: :meet },
+      { label: "Cellar", href: wine_club_cellar_entries_path(@wine_club), key: :cellar }
+    ]
+  end
+
+  def render_nav_links
+    nav_items.each do |item|
+      css = "wine-club-nav-link"
+      css += " active" if @active == item[:key]
+      a(href: item[:href], class: css) { item[:label] }
+    end
   end
 end

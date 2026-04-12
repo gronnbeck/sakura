@@ -26,7 +26,7 @@ module Authentication
   end
 
   def set_current_session
-    Current.session = Session.find_by(id: cookies.signed[:session_id])
+    Current.session = Session.find_by(id: cookies.signed[:sakura_session_id])
   end
 
   def start_session(user)
@@ -35,12 +35,12 @@ module Authentication
       user_agent: request.user_agent
     )
     Current.session = session_record
-    cookies.signed[:session_id] = { value: session_record.id, httponly: true, same_site: :lax, expires: 2.months.from_now }
+    cookies.signed[:sakura_session_id] = { value: session_record.id, httponly: true, same_site: :lax, expires: 2.months.from_now }
     session_record
   end
 
   def terminate_session
     Current.session&.destroy
-    cookies.delete(:session_id)
+    cookies.delete(:sakura_session_id)
   end
 end

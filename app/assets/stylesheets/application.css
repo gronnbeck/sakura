@@ -512,26 +512,17 @@ h2 {
   letter-spacing: 0.05em;
 }
 
-/* Wine Club Layout (sidebar nav) */
+/* Wine Club Layout */
 .wine-club-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
   margin-top: 0.75rem;
 }
 
-.wine-club-nav {
-  display: flex;
-  gap: 0.25rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(155, 109, 255, 0.08);
-  margin-bottom: 0.25rem;
-}
-
+/* Shared nav link styles */
 .wine-club-nav-link {
-  padding: 0.375rem 1rem;
-  border-radius: 100px;
-  font-size: 0.8125rem;
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #6b5b8a;
   transition: all 0.15s ease;
@@ -553,21 +544,97 @@ h2 {
   min-width: 0;
 }
 
+/* Mobile: hamburger toggle */
+.wine-club-nav-toggle {
+  margin-bottom: 0.5rem;
+}
+
+.hamburger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.15s ease;
+}
+
+.hamburger-btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.hamburger-btn::-webkit-details-marker {
+  display: none;
+}
+
+.hamburger-icon {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  background: #6b5b8a;
+  position: relative;
+  border-radius: 1px;
+}
+
+.hamburger-icon::before,
+.hamburger-icon::after {
+  content: "";
+  display: block;
+  width: 1rem;
+  height: 2px;
+  background: #6b5b8a;
+  position: absolute;
+  left: 0;
+  border-radius: 1px;
+}
+
+.hamburger-icon::before {
+  top: -5px;
+}
+
+.hamburger-icon::after {
+  top: 5px;
+}
+
+.wine-club-nav-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0;
+}
+
+/* Desktop: hide hamburger, show pinned sidebar */
+.wine-club-nav-desktop {
+  display: none;
+}
+
 @media (min-width: 640px) {
-  .wine-club-layout {
-    flex-direction: row;
-    gap: 1.5rem;
+  .wine-club-nav-toggle {
+    display: none;
   }
 
-  .wine-club-nav {
+  .wine-club-nav-desktop {
+    display: flex;
     flex-direction: column;
     gap: 0.125rem;
-    padding-bottom: 0;
-    padding-right: 1rem;
-    border-bottom: none;
-    border-right: 1px solid rgba(155, 109, 255, 0.08);
-    margin-bottom: 0;
-    min-width: 7rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10rem;
+    padding: 5rem 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(155, 109, 255, 0.06);
+    z-index: 50;
+  }
+
+  .wine-club-layout {
+    margin-left: 10rem;
   }
 }
 

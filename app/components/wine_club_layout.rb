@@ -8,7 +8,19 @@ class Components::WineClubLayout < Components::Base
 
   def view_template(&block)
     div(class: "wine-club-layout") do
-      nav(class: "wine-club-nav") do
+      # Mobile: hamburger toggle via <details>
+      details(class: "wine-club-nav-toggle") do
+        summary(class: "hamburger-btn") do
+          span(class: "hamburger-icon")
+        end
+        nav(class: "wine-club-nav wine-club-nav-mobile") do
+          nav_link("Members", wine_club_path(@wine_club), :members)
+          nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
+        end
+      end
+
+      # Desktop: always-visible pinned sidebar
+      nav(class: "wine-club-nav wine-club-nav-desktop") do
         nav_link("Members", wine_club_path(@wine_club), :members)
         nav_link("Meet", wine_club_meetups_path(@wine_club), :meet)
       end

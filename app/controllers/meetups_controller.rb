@@ -43,6 +43,13 @@ class MeetupsController < ApplicationController
     end
   end
 
+  def taste
+    meetup = @wine_club.meetups.find(params[:id])
+    authorize meetup, :show?
+    wines = meetup.meetup_wines.includes(:wine, :user).order(:id)
+    render Views::Meetups::Taste.new(wine_club: @wine_club, meetup:, wines:)
+  end
+
   def create
     meetup = @wine_club.meetups.build(meetup_params)
     meetup.creator = Current.user

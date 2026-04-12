@@ -1020,6 +1020,60 @@ h2 {
   font-size: 0.625rem;
 }
 
+/* Taste Mode */
+.taste-mode-cta {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.taste-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+.taste-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 0.875rem;
+  padding: 1rem 1.25rem;
+}
+
+.taste-card-mine {
+  background: rgba(255, 255, 255, 0.55);
+  border-left: 3px solid #9b6dff;
+}
+
+.taste-number {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #9b6dff;
+  min-width: 2.5rem;
+  flex-shrink: 0;
+}
+
+.taste-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.taste-anon-name {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #2d2640;
+}
+
+.taste-real-name {
+  font-size: 0.8125rem;
+  color: #6b5b8a;
+  margin: 0.25rem 0 0;
+  font-style: italic;
+}
+
 /* Auth pages */
 .auth-subtitle {
   color: #6b5b8a;

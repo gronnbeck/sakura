@@ -38,6 +38,13 @@ class Views::Meetups::Show < Views::Base
 
       render_detail
       render_rsvp
+
+      if @all_wines.any?
+        div(class: "taste-mode-cta") do
+          a(href: taste_wine_club_meetup_path(@wine_club, @meetup), class: "btn btn-primary") { "Start tasting" }
+        end
+      end
+
       render_wines
       render_attendees
     end

@@ -10,6 +10,13 @@ class MeetupsController < ApplicationController
     render Views::Meetups::Index.new(wine_club: @wine_club, meetups:, filter:)
   end
 
+  def show
+    meetup = @wine_club.meetups.find(params[:id])
+    attendance = meetup.attendances.find_by(user: Current.user)
+    going = meetup.attendances.going.includes(:user)
+    render Views::Meetups::Show.new(wine_club: @wine_club, meetup:, attendance:, going:)
+  end
+
   def new
     render Views::Meetups::New.new(wine_club: @wine_club, meetup: Meetup.new)
   end

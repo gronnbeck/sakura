@@ -26,7 +26,7 @@ class Views::Meetups::Index < Views::Base
       if @meetups.any?
         div(class: "meetup-list") do
           @meetups.each do |meetup|
-            div(class: "meetup-card") do
+            a(href: wine_club_meetup_path(@wine_club, meetup), class: "meetup-card") do
               p(class: "meetup-title") { meetup.title }
               div(class: "meetup-meta") do
                 span { meetup.starts_at.strftime("%b %-d, %Y at %-I:%M %p") }

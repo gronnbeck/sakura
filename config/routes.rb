@@ -13,7 +13,9 @@ Rails.application.routes.draw do
 
   resources :wine_clubs do
     resources :memberships, only: [ :create, :destroy ]
-    resources :meetups, only: [ :index, :new, :create ]
+    resources :meetups, only: [ :index, :new, :create, :show ] do
+      resource :attendance, only: [ :create, :destroy ]
+    end
   end
 
   get "invitations/:token", to: "invitations#show", as: :invitation

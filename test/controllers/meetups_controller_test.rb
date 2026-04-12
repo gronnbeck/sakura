@@ -22,6 +22,11 @@ class MeetupsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to wine_clubs_path
   end
 
+  test "show displays meetup with RSVP" do
+    get wine_club_meetup_url(wine_clubs(:book_club), meetups(:upcoming_tasting))
+    assert_response :success
+  end
+
   test "new renders form" do
     get new_wine_club_meetup_url(wine_clubs(:book_club))
     assert_response :success

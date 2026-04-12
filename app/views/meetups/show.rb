@@ -102,7 +102,7 @@ class Views::Meetups::Show < Views::Base
     div(class: "page-header") do
       h2(style: "margin: 0") { "Wines (#{total})" }
       unless @meetup.past?
-        details(class: "add-wine-popdown") do
+        details(class: "add-wine-popdown", data: { controller: "popdown" }) do
           summary(class: "btn btn-primary btn-small") { "+ Add" }
           div(class: "add-wine-form") do
             form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
@@ -110,8 +110,10 @@ class Views::Meetups::Show < Views::Base
                 f.label :wine_name, "Wine name"
                 f.text_field :wine_name, required: true, autofocus: true, placeholder: "e.g. Chateau Margaux 2018"
               end
-              div(class: "form-actions") do
+              div(class: "form-actions popdown-actions") do
                 f.submit "Add wine", class: "btn btn-primary btn-small"
+                button(type: "button", class: "btn btn-small",
+                  data: { action: "popdown#close" }) { "Cancel" }
               end
             end
           end

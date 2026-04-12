@@ -504,6 +504,124 @@ h2 {
   letter-spacing: 0.05em;
 }
 
+/* Wine Club Layout (sidebar nav) */
+.wine-club-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.75rem;
+}
+
+.wine-club-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(155, 109, 255, 0.08);
+  margin-bottom: 0.25rem;
+}
+
+.wine-club-nav-link {
+  padding: 0.375rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6b5b8a;
+  transition: all 0.15s ease;
+}
+
+.wine-club-nav-link:hover {
+  background: rgba(155, 109, 255, 0.08);
+  color: #7c3aed;
+  text-decoration: none;
+}
+
+.wine-club-nav-link.active {
+  background: rgba(155, 109, 255, 0.12);
+  color: #7c3aed;
+}
+
+.wine-club-content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .wine-club-layout {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .wine-club-nav {
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-bottom: 0;
+    padding-right: 1rem;
+    border-bottom: none;
+    border-right: 1px solid rgba(155, 109, 255, 0.08);
+    margin-bottom: 0;
+    min-width: 7rem;
+  }
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.filter-tab {
+  padding: 0.3rem 0.875rem;
+  border-radius: 100px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6b5b8a;
+  transition: all 0.15s ease;
+}
+
+.filter-tab:hover {
+  background: rgba(155, 109, 255, 0.08);
+  color: #7c3aed;
+  text-decoration: none;
+}
+
+.filter-tab.active {
+  background: rgba(155, 109, 255, 0.12);
+  color: #7c3aed;
+}
+
+/* Meetup Card */
+.meetup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.meetup-card {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 0.875rem;
+  padding: 0.875rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.meetup-card:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.meetup-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.meetup-meta {
+  font-size: 0.8125rem;
+  color: #6b5b8a;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 /* Auth pages */
 .auth-subtitle {
   color: #6b5b8a;

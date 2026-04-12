@@ -20,6 +20,7 @@ class Views::WineClubs::Show < Views::Base
       end
     end
 
+    render Components::WineClubLayout.new(wine_club: @wine_club, active: :members) do
     h2 { "Members" }
     div(class: "member-list") do
       @memberships.each do |membership|
@@ -63,6 +64,7 @@ class Views::WineClubs::Show < Views::Base
           f.submit "Send invite", class: "btn btn-primary btn-small"
         end
       end
+    end
     end
   end
 

@@ -5,6 +5,8 @@ class WineClub < ApplicationRecord
   has_many :accepted_memberships, -> { accepted }, class_name: "Membership"
   has_many :members, through: :accepted_memberships, source: :user
 
+  has_many :meetups, dependent: :destroy
+
   has_secure_token :invite_code
 
   validates :name, presence: true

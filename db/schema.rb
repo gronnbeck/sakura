@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_11_120827) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_12_100515) do
+  create_table "meetups", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "creator_id", null: false
+    t.text "description"
+    t.string "location"
+    t.datetime "starts_at", null: false
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.integer "wine_club_id", null: false
+    t.index ["creator_id"], name: "index_meetups_on_creator_id"
+    t.index ["wine_club_id"], name: "index_meetups_on_wine_club_id"
+  end
+
   create_table "memberships", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "role", default: "regular", null: false
@@ -49,6 +62,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_11_120827) do
     t.index ["invite_code"], name: "index_wine_clubs_on_invite_code", unique: true
   end
 
+  add_foreign_key "meetups", "users", column: "creator_id"
+  add_foreign_key "meetups", "wine_clubs"
   add_foreign_key "memberships", "users"
   add_foreign_key "memberships", "wine_clubs"
   add_foreign_key "sessions", "users"

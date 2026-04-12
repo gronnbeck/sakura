@@ -1,0 +1,14 @@
+upcoming_tasting:
+  wine_club: book_club
+  creator: one
+  title: "Blind Tasting Night"
+  location: "Ken's place"
+  description: "Bring your favorite bottle"
+  starts_at: <%= 7.days.from_now.iso8601 %>
+
+past_dinner:
+  wine_club: book_club
+  creator: one
+  title: "Wine & Dinner"
+  location: "Restaurant Noma"
+  starts_at: <%= 14.days.ago.iso8601 %>

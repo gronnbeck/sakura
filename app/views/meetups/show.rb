@@ -99,7 +99,25 @@ class Views::Meetups::Show < Views::Base
     grouped = @all_wines.group_by(&:user)
     total = @all_wines.size
 
-    h2 { "Wines (#{total})" }
+    div(class: "page-header") do
+      h2(style: "margin: 0") { "Wines (#{total})" }
+      unless @meetup.past?
+        details(class: "add-wine-popdown") do
+          summary(class: "btn btn-primary btn-small") { "+ Add" }
+          div(class: "add-wine-form") do
+            form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
+              div(class: "form-group") do
+                f.label :wine_name, "Wine name"
+                f.text_field :wine_name, required: true, autofocus: true, placeholder: "e.g. Chateau Margaux 2018"
+              end
+              div(class: "form-actions") do
+                f.submit "Add wine", class: "btn btn-primary btn-small"
+              end
+            end
+          end
+        end
+      end
+    end
     p(class: "wines-hint") { "You can see your own wines. Other members' wines are hidden until the tasting." }
 
     if grouped.any?
@@ -144,20 +162,7 @@ class Views::Meetups::Show < Views::Base
       p(class: "meetup-description") { "No wines added yet." }
     end
 
-    # Add wine form (only for upcoming meetups)
-    unless @meetup.past?
-      h2 { "Add a wine" }
-      form_with(url: wine_club_meetup_meetup_wines_path(@wine_club, @meetup), class: "form") do |f|
-        div(class: "form-group") do
-          f.label :wine_name, "Wine name"
-          f.text_field :wine_name, required: true, placeholder: "e.g. Chateau Margaux 2018"
-        end
-
-        div(class: "form-actions") do
-          f.submit "Add wine", class: "btn btn-primary btn-small"
-        end
-      end
-    end
+    # form is now in the popdown above
   end
 
   def render_attendees

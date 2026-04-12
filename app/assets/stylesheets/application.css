@@ -855,6 +855,34 @@ h2 {
   margin: 0.25rem 0 0.75rem;
 }
 
+/* Add wine popdown */
+.add-wine-popdown {
+  position: relative;
+}
+
+.add-wine-popdown summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.add-wine-popdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.add-wine-form {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.12);
+  min-width: 16rem;
+}
+
 .wine-group {
   background: rgba(255, 255, 255, 0.35);
   border-radius: 0.875rem;

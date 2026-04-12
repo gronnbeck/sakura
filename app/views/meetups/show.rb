@@ -29,9 +29,7 @@ class Views::Meetups::Show < Views::Base
     end
 
     render Components::WineClubLayout.new(wine_club: @wine_club, active: :meet) do
-      a(href: wine_club_meetups_path(@wine_club), class: "link-subtle") { "Back to meetups" }
-
-      div(class: "page-header", style: "margin-top: 1rem") do
+      div(class: "page-header") do
         h2(style: "margin: 0") { @meetup.title }
         if @can_edit
           a(href: edit_wine_club_meetup_path(@wine_club, @meetup), class: "link-subtle") { "Edit" }

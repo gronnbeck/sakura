@@ -6,6 +6,8 @@ class WineClub < ApplicationRecord
   has_many :members, through: :accepted_memberships, source: :user
 
   has_many :meetups, dependent: :destroy
+  has_many :cellar_entries, dependent: :destroy
+  has_many :wines, through: :cellar_entries
 
   has_secure_token :invite_code
 
